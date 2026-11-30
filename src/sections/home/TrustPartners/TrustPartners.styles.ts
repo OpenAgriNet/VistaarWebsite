@@ -2,7 +2,7 @@
 
 import { styled } from '@mui/material/styles';
 import { marqueeScroll } from '@/theme/animations';
-import { borderWidth, motion, radius, shadow, size } from '@/theme/tokens';
+import { borderWidth, fontWeight, motion, radius, shadow, size } from '@/theme/tokens';
 
 /**
  * Figma "Final-Home" → Backed by Trust & Data (1440×400 fixed, white, content centred).
@@ -77,6 +77,8 @@ export const Tile = styled('li', {
 })<{ moving?: boolean }>(({ theme, moving }) => {
   const palette = (theme.vars ?? theme).palette;
   return {
+    position: 'relative',
+    overflow: 'hidden',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -93,6 +95,7 @@ export const Tile = styled('li', {
       borderColor: palette.brand.primary,
       boxShadow: shadow.raised,
     },
+    '&:hover > span': { opacity: 1 },
     [theme.breakpoints.up('lg')]: {
       width: moving ? size.trustCardWidth : undefined,
       height: size.trustCardHeight,
@@ -104,4 +107,25 @@ export const Logo = styled('img')({
   maxWidth: '100%',
   maxHeight: '100%',
   objectFit: 'contain',
+});
+
+/** Name of the institution, shown over the tile on hover. */
+export const Overlay = styled('span')(({ theme }) => {
+  const palette = (theme.vars ?? theme).palette;
+  return {
+    ...theme.typography.bodyS,
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: theme.spacing(3),
+    textAlign: 'center',
+    fontWeight: fontWeight.semibold,
+    color: palette.text.inverse,
+    backgroundColor: palette.brand.primary,
+    opacity: 0,
+    transition: theme.transitions.create('opacity'),
+    pointerEvents: 'none',
+  };
 });

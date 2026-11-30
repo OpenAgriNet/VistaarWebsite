@@ -8,6 +8,23 @@ import { DbimSchemes } from '@/components/ui/Icon/dbim';
 
 const TITLE_ID = 'trust-title';
 
+/** Logo plus a hover overlay with the institution's name (alt text carries it for screen readers). */
+function PartnerLogo({ partner }: { partner: TrustPartner }) {
+  return (
+    <>
+      <S.Logo
+        src={partner.logo.src}
+        alt={partner.name}
+        width={partner.logo.width}
+        height={partner.logo.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <S.Overlay aria-hidden="true">{partner.name}</S.Overlay>
+    </>
+  );
+}
+
 function Logos({ items, hidden }: { items: TrustPartner[]; hidden?: boolean }) {
   return (
     // The second copy only exists for the seamless loop — hidden from assistive tech.
@@ -15,14 +32,7 @@ function Logos({ items, hidden }: { items: TrustPartner[]; hidden?: boolean }) {
     <S.List aria-hidden={hidden || undefined}>
       {items.map((partner) => (
         <S.Tile key={partner.id} moving>
-          <S.Logo
-            src={partner.logo.src}
-            alt={partner.name}
-            width={partner.logo.width}
-            height={partner.logo.height}
-            loading="lazy"
-            decoding="async"
-          />
+          <PartnerLogo partner={partner} />
         </S.Tile>
       ))}
     </S.List>
@@ -33,7 +43,7 @@ function Logos({ items, hidden }: { items: TrustPartner[]; hidden?: boolean }) {
  * "Backed by Trust & Data": partner institution logos, moving continuously like the
  * announcements bar (client request). Stops on hover or keyboard focus; no separate
  * Pause button (client decision). Visitors who prefer reduced motion get a still grid.
- * TODO(content): name of the sixth institution; links if they should open the partners.
+ * Hovering a tile shows an overlay with the institution name (client doc "Logos List for Overlay").
  */
 export function TrustPartners({ content }: { content: TrustContent }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -51,14 +61,7 @@ export function TrustPartners({ content }: { content: TrustContent }) {
           <S.Grid>
             {content.items.map((partner) => (
               <S.Tile key={partner.id}>
-                <S.Logo
-                  src={partner.logo.src}
-                  alt={partner.name}
-                  width={partner.logo.width}
-                  height={partner.logo.height}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <PartnerLogo partner={partner} />
               </S.Tile>
             ))}
           </S.Grid>

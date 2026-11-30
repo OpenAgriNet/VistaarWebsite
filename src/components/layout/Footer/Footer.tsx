@@ -1,26 +1,18 @@
 'use client';
 
-import type { ComponentType } from 'react';
 import { useTranslations } from 'next-intl';
-import { Icon } from '@/components/ui/Icon';
 import { size } from '@/theme/tokens';
 import type { LinkItem, PartnerLink, StoreLink } from '@/types/content';
 import * as S from './Footer.styles';
-import {
-  DbimFacebook,
-  DbimInstagram,
-  DbimLinkedin,
-  DbimX,
-  DbimYoutube,
-} from '@/components/ui/Icon/dbim';
 import { isExternalUrl, newTabProps } from '@/utils/links';
 
-const SOCIAL_ICONS: Record<string, ComponentType> = {
-  x: DbimX,
-  youtube: DbimYoutube,
-  facebook: DbimFacebook,
-  instagram: DbimInstagram,
-  linkedin: DbimLinkedin,
+/** Colored social icons (same artwork as agriwelfare.gov.in footer), 24×24. */
+const SOCIAL_ICONS: Record<string, string> = {
+  x: '/icons/social/x.svg',
+  youtube: '/icons/social/youtube.svg',
+  facebook: '/icons/social/facebook.svg',
+  instagram: '/icons/social/instagram.svg',
+  linkedin: '/icons/social/linkedin.svg',
 };
 
 /** Desktop column order (Figma): Legal · Contact · Download Our App · Subscribe. */
@@ -58,11 +50,7 @@ export function Footer() {
             <S.ContactEmail translate="no">{t('contactEmail')}</S.ContactEmail>
           </S.Group>
 
-          <S.Group
-            desktopOrder={DESKTOP_ORDER.subscribe}
-            alignEnd
-            aria-labelledby="footer-subscribe"
-          >
+          <S.Group desktopOrder={DESKTOP_ORDER.subscribe} aria-labelledby="footer-subscribe">
             <S.Heading id="footer-subscribe">{t('subscribeTitle')}</S.Heading>
             <S.Socials>
               {socials.map((social) => {
@@ -76,7 +64,10 @@ export function Footer() {
                         isExternalUrl(social.href) ? `${social.label} ${newTab}` : social.label
                       }
                     >
-                      {SocialIcon && <Icon icon={SocialIcon} size="sm" tone="inverse" />}
+                      {SocialIcon && (
+                        // eslint-disable-next-line @next/next/no-img-element -- static export, SVG asset
+                        <img src={SocialIcon} alt="" width={27} height={27} />
+                      )}
                     </S.IconLink>
                   </li>
                 );

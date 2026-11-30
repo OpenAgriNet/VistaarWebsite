@@ -334,7 +334,7 @@
     "items": [
       {
         "id": "icar",
-        "name": "Indian Council of Agricultural Research (ICAR)",
+        "name": "Indian Council of Agricultural Research",
         "logo": {
           "src": "/images/trust/icar.webp",
           "alt": "ICAR",
@@ -344,17 +344,17 @@
       },
       {
         "id": "goi",
-        "name": "Government of India",
+        "name": "India Meteorological Department",
         "logo": {
           "src": "/images/trust/state-emblem.webp",
-          "alt": "State Emblem of India",
+          "alt": "India Meteorological Department emblem",
           "width": 48,
           "height": 83
         }
       },
       {
         "id": "agmarknet",
-        "name": "AGMARKNET",
+        "name": "Agricultural Marketing Information Network",
         "logo": {
           "src": "/images/trust/agmarknet.webp",
           "alt": "AGMARKNET",
@@ -364,7 +364,7 @@
       },
       {
         "id": "npss",
-        "name": "National Pest Surveillance System (NPSS)",
+        "name": "National Pest Surveillance System",
         "logo": {
           "src": "/images/trust/npss.webp",
           "alt": "NPSS",
@@ -374,7 +374,7 @@
       },
       {
         "id": "bhashini",
-        "name": "BHASHINI",
+        "name": "Bhashini",
         "logo": {
           "src": "/images/trust/bhashini.webp",
           "alt": "BHASHINI",
@@ -384,10 +384,10 @@
       },
       {
         "id": "institution-6",
-        "name": "Partner institution",
+        "name": "Indian Institute of Technology, Ropar",
         "logo": {
           "src": "/images/trust/university.webp",
-          "alt": "Partner institution emblem",
+          "alt": "Indian Institute of Technology, Ropar emblem",
           "width": 80,
           "height": 89
         }

@@ -107,9 +107,9 @@
     "subscribeTitle": "ᱱᱟᱶᱟᱱ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱨᱵᱟᱥᱵᱟᱨ ᱢᱮ ᱾",
     "socials": [
       {
-        "id": "x",
-        "label": "ᱮᱠᱥ (ᱴᱩᱭᱴᱟᱨ)",
-        "href": "https://x.com/bharat_vistaar"
+        "id": "facebook",
+        "label": "ᱯᱷᱮᱥᱵᱩᱠ ᱾",
+        "href": "https://www.facebook.com/BharatVistaarOfficialPage"
       },
       {
         "id": "youtube",
@@ -117,14 +117,19 @@
         "href": "https://www.youtube.com/@BharatVistaarOfficial"
       },
       {
-        "id": "facebook",
-        "label": "ᱯᱷᱮᱥᱵᱩᱠ ᱾",
-        "href": "https://www.facebook.com/BharatVistaarOfficialPage"
+        "id": "x",
+        "label": "ᱮᱠᱥ (ᱴᱩᱭᱴᱟᱨ)",
+        "href": "https://x.com/bharat_vistaar"
       },
       {
         "id": "instagram",
         "label": "ᱤᱱᱥᱴᱟᱜᱨᱟᱢ ᱾",
         "href": "https://www.instagram.com/bharatvistaarofficial/"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/bharatvistaar/"
       }
     ],
     "partners": [
@@ -135,10 +140,10 @@
         "logo": "/logos/mygov.svg"
       },
       {
-        "id": "digital-india",
-        "label": "ᱰᱤᱡᱴᱮᱞ ᱤᱱᱰᱤᱭᱟ ᱾",
-        "href": "https://www.digitalindia.gov.in/",
-        "logo": "/logos/digital-india.svg"
+        "id": "india-gov",
+        "label": "India.gov.in",
+        "href": "https://www.india.gov.in/",
+        "logo": "/logos/india-gov-in.png"
       }
     ],
     "downloadAppTitle": "ᱤᱧᱟᱹᱜ ᱮᱯ ᱰᱟᱣᱩᱱᱞᱳᱰ ᱢᱮ ᱾",

@@ -238,6 +238,8 @@ export const radius = {
   /** Active slider dot (rounded square). */
   dot: 2,
   md: 16,
+  /** Footer social icon tile (matches agriwelfare.gov.in). */
+  socialIcon: 6,
   full: 9999,
 } as const;
 
@@ -256,6 +258,8 @@ export const headerLayer = {
 export const opacity = {
   /** Footer ownership line. */
   muted: 0.7,
+  /** Footer links and logos on hover/focus (matches agriwelfare.gov.in). */
+  footerHover: 0.85,
 } as const;
 
 /** Mobile hero: light wash behind the text (Figma: linear gradient, hard light, ending #F3F8FC). */
@@ -281,6 +285,8 @@ export const shadow = {
   raised: '0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.08)',
   /** Floating Bharati chat button (Figma drop shadow under the avatar). */
   floating: '0 6px 16px rgba(74, 43, 194, 0.18)',
+  /** Footer social icon hover lift (matches agriwelfare.gov.in). */
+  socialHover: '0 4px 10px rgba(0, 0, 0, 0.18)',
 } as const;
 
 /** DBIM icon sizes. The Icon component only accepts these. */
@@ -419,7 +425,8 @@ export const size = {
   languageMenuMaxHeight: 360,
 
   // Footer
-  partnerLogo: { width: 78, height: 38 },
-  partnerLogoMobile: { width: 91, height: 42 },
+  /** Same as agriwelfare.gov.in footer: 145×55 tile, 27px social icons. */
+  partnerLogo: { width: 145, height: 55 },
+  socialIcon: 27,
   storeBadge: { width: 120, height: 36 },
 } as const;

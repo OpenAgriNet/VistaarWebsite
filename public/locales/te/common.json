@@ -107,9 +107,9 @@
     "subscribeTitle": "నవీకరణల కోసం సభ్యత్వాన్ని పొందండి",
     "socials": [
       {
-        "id": "x",
-        "label": "ఎక్స్ (ట్విట్టర్)",
-        "href": "https://x.com/bharat_vistaar"
+        "id": "facebook",
+        "label": "ఫేస్బుక్",
+        "href": "https://www.facebook.com/BharatVistaarOfficialPage"
       },
       {
         "id": "youtube",
@@ -117,14 +117,19 @@
         "href": "https://www.youtube.com/@BharatVistaarOfficial"
       },
       {
-        "id": "facebook",
-        "label": "ఫేస్బుక్",
-        "href": "https://www.facebook.com/BharatVistaarOfficialPage"
+        "id": "x",
+        "label": "ఎక్స్ (ట్విట్టర్)",
+        "href": "https://x.com/bharat_vistaar"
       },
       {
         "id": "instagram",
         "label": "ఇన్స్టాగ్రామ్",
         "href": "https://www.instagram.com/bharatvistaarofficial/"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/bharatvistaar/"
       }
     ],
     "partners": [
@@ -135,10 +140,10 @@
         "logo": "/logos/mygov.svg"
       },
       {
-        "id": "digital-india",
-        "label": "డిజిటల్ ఇండియా",
-        "href": "https://www.digitalindia.gov.in/",
-        "logo": "/logos/digital-india.svg"
+        "id": "india-gov",
+        "label": "India.gov.in",
+        "href": "https://www.india.gov.in/",
+        "logo": "/logos/india-gov-in.png"
       }
     ],
     "downloadAppTitle": "మా యాప్ను డౌన్లోడ్ చేయండి",

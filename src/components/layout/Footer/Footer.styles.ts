@@ -1,7 +1,7 @@
 'use client';
 
 import { styled } from '@mui/material/styles';
-import { fontWeight, opacity, size } from '@/theme/tokens';
+import { borderWidth, fontWeight, opacity, radius, shadow, size } from '@/theme/tokens';
 
 /**
  * Figma "Final-Home" footer (brand green, #FAFAFA text). Same content on all screens:
@@ -43,19 +43,18 @@ export const Columns = styled('div')(({ theme }) => ({
 interface OrderProps {
   /** Position in the desktop row (mobile keeps DOM order). */
   desktopOrder?: number;
-  alignEnd?: boolean;
 }
 
 export const Group = styled('section', {
-  shouldForwardProp: (prop) => prop !== 'desktopOrder' && prop !== 'alignEnd',
-})<OrderProps>(({ theme, desktopOrder, alignEnd }) => ({
+  shouldForwardProp: (prop) => prop !== 'desktopOrder',
+})<OrderProps>(({ theme, desktopOrder }) => ({
   display: 'flex',
   flexDirection: 'column',
   gap: theme.spacing(3),
   [theme.breakpoints.up('lg')]: {
     order: desktopOrder,
     gap: theme.spacing(4),
-    alignItems: alignEnd ? 'flex-end' : 'flex-start',
+    alignItems: 'flex-start',
   },
 }));
 
@@ -85,16 +84,31 @@ export const FooterLink = styled('a')(({ theme }) => ({
 export const Socials = styled('ul')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
-  gap: theme.spacing(6),
+  gap: theme.spacing(2),
   margin: 0,
   padding: 0,
   listStyle: 'none',
 }));
 
-export const IconLink = styled('a')({
-  display: 'inline-flex',
+export const IconLink = styled('a')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  boxSizing: 'border-box',
+  width: size.socialIcon,
+  height: size.socialIcon,
+  border: `${borderWidth.thick}px solid ${(theme.vars ?? theme).palette.surface.page}`,
+  borderRadius: radius.socialIcon,
+  overflow: 'hidden',
   color: 'inherit',
-});
+  transition: 'transform .15s ease, box-shadow .15s ease',
+  '&:hover, &:focus-visible': {
+    transform: `translateY(${theme.spacing(-0.5)})`,
+    boxShadow: shadow.socialHover,
+    opacity: opacity.footerHover,
+  },
+  '& img': { display: 'block', width: size.socialIcon, height: size.socialIcon, flex: 'none' },
+}));
 
 export const LogoRow = styled('ul')(({ theme }) => ({
   display: 'flex',
@@ -109,14 +123,14 @@ export const LogoTile = styled('a')(({ theme }) => ({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: size.partnerLogoMobile.width,
-  height: size.partnerLogoMobile.height,
+  boxSizing: 'border-box',
+  width: size.partnerLogo.width,
+  height: size.partnerLogo.height,
+  padding: theme.spacing(1.25, 3),
+  borderRadius: radius.sm,
   backgroundColor: (theme.vars ?? theme).palette.surface.page,
-  [theme.breakpoints.up('lg')]: {
-    width: size.partnerLogo.width,
-    height: size.partnerLogo.height,
-  },
-  '& img': { maxWidth: '90%', maxHeight: '70%', objectFit: 'contain' },
+  '&:hover, &:focus-visible': { opacity: opacity.footerHover },
+  '& img': { display: 'block', maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' },
 }));
 
 export const StoreBadge = styled('img')({

@@ -107,9 +107,9 @@
     "subscribeTitle": "સુધારાઓ માટે સબ્સ્ક્રાઇબ કરો",
     "socials": [
       {
-        "id": "x",
-        "label": "એક્સ (ટ્વિટર)",
-        "href": "https://x.com/bharat_vistaar"
+        "id": "facebook",
+        "label": "ફેસબુક",
+        "href": "https://www.facebook.com/BharatVistaarOfficialPage"
       },
       {
         "id": "youtube",
@@ -117,14 +117,19 @@
         "href": "https://www.youtube.com/@BharatVistaarOfficial"
       },
       {
-        "id": "facebook",
-        "label": "ફેસબુક",
-        "href": "https://www.facebook.com/BharatVistaarOfficialPage"
+        "id": "x",
+        "label": "એક્સ (ટ્વિટર)",
+        "href": "https://x.com/bharat_vistaar"
       },
       {
         "id": "instagram",
         "label": "ઇન્સ્ટાગ્રામ",
         "href": "https://www.instagram.com/bharatvistaarofficial/"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/bharatvistaar/"
       }
     ],
     "partners": [
@@ -135,10 +140,10 @@
         "logo": "/logos/mygov.svg"
       },
       {
-        "id": "digital-india",
-        "label": "ડિજિટલ ઇન્ડિયા",
-        "href": "https://www.digitalindia.gov.in/",
-        "logo": "/logos/digital-india.svg"
+        "id": "india-gov",
+        "label": "India.gov.in",
+        "href": "https://www.india.gov.in/",
+        "logo": "/logos/india-gov-in.png"
       }
     ],
     "downloadAppTitle": "અમારી એપ ડાઉનલોડ કરો",
