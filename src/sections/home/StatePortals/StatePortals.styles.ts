@@ -8,7 +8,7 @@ import { borderWidth, fontWeight, radius, size } from '@/theme/tokens';
  * Figma "Final-Home" → Active State Portals (1440×435, padding 50/80, wavy green picture).
  * White header text, then three white cards (≈410×238, 24px apart, 8px radius), each a
  * centred logo + name (18 bold #171717).
- * Mobile: cards stacked, 120px tall (estimated).
+ * Mobile: cards stacked; each shows the logo with the name centred below it.
  */
 
 interface BackgroundProps {
@@ -45,11 +45,13 @@ export const Card = styled('a')(({ theme }) => {
   const palette = (theme.vars ?? theme).palette;
   return {
     display: 'flex',
+    flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: theme.spacing(2),
-    height: size.statePortalCardHeightMobile,
-    paddingInline: theme.spacing(4),
+    gap: theme.spacing(3),
+    minHeight: size.statePortalCardHeightMobile,
+    padding: theme.spacing(4),
+    textAlign: 'center',
     borderRadius: radius.sm,
     backgroundColor: palette.surface.card,
     textDecoration: 'none',
@@ -57,6 +59,7 @@ export const Card = styled('a')(({ theme }) => {
       outline: `${borderWidth.thick}px solid ${palette.surface.card}`,
       outlineOffset: theme.spacing(1),
     },
+    [theme.breakpoints.up('md')]: { flexDirection: 'row', gap: theme.spacing(2) },
     [theme.breakpoints.up('lg')]: { height: size.statePortalCardHeight },
   };
 });
@@ -67,7 +70,8 @@ export const Logo = styled('img')({
 });
 
 export const Name = styled('span')(({ theme }) => ({
-  ...theme.typography.portalName,
+  ...theme.typography.headingXS,
   fontWeight: fontWeight.bold,
   color: (theme.vars ?? theme).palette.text.primary,
+  [theme.breakpoints.up('md')]: { ...theme.typography.portalName },
 }));

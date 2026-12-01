@@ -260,6 +260,8 @@ export const opacity = {
   muted: 0.7,
   /** Footer links and logos on hover/focus (matches agriwelfare.gov.in). */
   footerHover: 0.85,
+  /** Dark scrim over a hovered partner logo. */
+  logoScrim: 0.6,
 } as const;
 
 /** Mobile hero: light wash behind the text (Figma: linear gradient, hard light, ending #F3F8FC). */

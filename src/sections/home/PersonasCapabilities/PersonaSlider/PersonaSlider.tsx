@@ -9,13 +9,12 @@ import * as S from './PersonaSlider.styles';
 import { DbimChevronLeft, DbimChevronRight } from '@/components/ui/Icon/dbim';
 
 /**
- * One persona at a time, changed with ‹ › or the dots (swipe on touch). No auto-play,
- * so no Pause control is needed. Personas that are not shown are `inert`.
+ * One persona at a time, changed with ‹ › or the dots (swipe on touch); wraps around so ›
+ * is always available. No auto-play, so no Pause control is needed. Hidden personas are `inert`.
  */
 export function PersonaSlider({ items }: { items: Persona[] }) {
   const t = useTranslations('slider');
-  const { viewportRef, selected, canPrevious, canNext, previous, next, scrollTo } =
-    useSliderControls();
+  const { viewportRef, selected, previous, next, scrollTo } = useSliderControls({ loop: true });
 
   return (
     <S.Card>
@@ -46,12 +45,7 @@ export function PersonaSlider({ items }: { items: Persona[] }) {
       </S.Viewport>
 
       <S.Controls>
-        <S.Arrow
-          type="button"
-          aria-label={t('previousPersona')}
-          disabled={!canPrevious}
-          onClick={previous}
-        >
+        <S.Arrow type="button" aria-label={t('previousPersona')} onClick={previous}>
           <Icon icon={DbimChevronLeft} size="sm" tone="brand" />
         </S.Arrow>
         <S.Dots>
@@ -66,7 +60,7 @@ export function PersonaSlider({ items }: { items: Persona[] }) {
             />
           ))}
         </S.Dots>
-        <S.Arrow type="button" aria-label={t('nextPersona')} disabled={!canNext} onClick={next}>
+        <S.Arrow type="button" aria-label={t('nextPersona')} onClick={next}>
           <Icon icon={DbimChevronRight} size="sm" tone="brand" />
         </S.Arrow>
       </S.Controls>

@@ -317,11 +317,11 @@
       },
       {
         "id": "maha-vistaar",
-        "name": "Maha VISTAAR",
+        "name": "MahaVistaar",
         "href": "#",
         "logo": {
           "src": "/images/states/maha-vistaar.webp",
-          "alt": "Maha VISTAAR logo",
+          "alt": "MahaVistaar logo",
           "width": 81,
           "height": 81
         }

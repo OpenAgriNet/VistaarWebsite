@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui/Icon';
 import { SliderArrows } from '@/components/ui/SliderArrows';
@@ -23,6 +23,25 @@ export function CapabilityTabs({ content }: { content: CapabilitiesContent }) {
   const { items } = content;
   const [selected, setSelected] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const [fade, setFade] = useState({ start: false, end: false });
+
+  const updateFade = useCallback(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const start = list.scrollLeft > 1;
+    const end = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
+    setFade((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
+  }, []);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    updateFade();
+    const observer = new ResizeObserver(updateFade);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [updateFade]);
 
   const select = (index: number, moveFocus = false) => {
     const next = (index + items.length) % items.length;
@@ -51,7 +70,15 @@ export function CapabilityTabs({ content }: { content: CapabilitiesContent }) {
 
   return (
     <S.Card>
-      <S.TabList role="tablist" aria-label={content.title} onKeyDown={onKeyDown}>
+      <S.TabList
+        ref={listRef}
+        role="tablist"
+        aria-label={content.title}
+        fadeStart={fade.start}
+        fadeEnd={fade.end}
+        onKeyDown={onKeyDown}
+        onScroll={updateFade}
+      >
         {items.map((item, index) => {
           const isSelected = index === selected;
           return (

@@ -30,17 +30,31 @@ export const Card = styled('div')(({ theme }) => ({
   },
 }));
 
-export const TabList = styled('div')(({ theme }) => ({
-  display: 'flex',
-  gap: theme.spacing(2),
-  overflowX: 'auto',
-  scrollbarWidth: 'none',
-  [theme.breakpoints.up('lg')]: {
-    flexDirection: 'column',
-    flexShrink: 0,
-    overflowX: 'visible',
-  },
-}));
+interface TabListProps {
+  fadeStart: boolean;
+  fadeEnd: boolean;
+}
+
+/** Mobile row: the edge that has more tabs beyond it fades out to hint at the scroll. */
+export const TabList = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'fadeStart' && prop !== 'fadeEnd',
+})<TabListProps>(({ theme, fadeStart, fadeEnd }) => {
+  const fade = theme.spacing(8);
+  const mask = `linear-gradient(to right, ${fadeStart ? 'transparent' : 'black'}, black ${fade}, black calc(100% - ${fade}), ${fadeEnd ? 'transparent' : 'black'})`;
+  return {
+    display: 'flex',
+    gap: theme.spacing(2),
+    overflowX: 'auto',
+    scrollbarWidth: 'none',
+    maskImage: mask,
+    [theme.breakpoints.up('lg')]: {
+      flexDirection: 'column',
+      flexShrink: 0,
+      overflowX: 'visible',
+      maskImage: 'none',
+    },
+  };
+});
 
 interface TabProps {
   selected: boolean;

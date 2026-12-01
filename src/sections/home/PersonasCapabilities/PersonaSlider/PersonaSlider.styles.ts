@@ -95,7 +95,6 @@ export const Arrow = styled('button')(({ theme }) => ({
   background: 'none',
   cursor: 'pointer',
   color: (theme.vars ?? theme).palette.brand.primary,
-  '&:disabled': { cursor: 'default', opacity: theme.palette.action.disabledOpacity },
   '&:focus-visible': {
     outline: `${theme.spacing(0.5)} solid ${(theme.vars ?? theme).palette.brand.primary}`,
     outlineOffset: theme.spacing(0.5),
