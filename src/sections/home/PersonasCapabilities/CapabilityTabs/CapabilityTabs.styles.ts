@@ -39,7 +39,7 @@ interface TabListProps {
 export const TabList = styled('div', {
   shouldForwardProp: (prop) => prop !== 'fadeStart' && prop !== 'fadeEnd',
 })<TabListProps>(({ theme, fadeStart, fadeEnd }) => {
-  const fade = theme.spacing(8);
+  const fade = theme.spacing(16);
   const mask = `linear-gradient(to right, ${fadeStart ? 'transparent' : 'black'}, black ${fade}, black calc(100% - ${fade}), ${fadeEnd ? 'transparent' : 'black'})`;
   return {
     display: 'flex',
