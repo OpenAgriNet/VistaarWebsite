@@ -166,23 +166,23 @@
     "opensInNewTab": "(मोनसे गोदान टेबाव खुलियो)"
   },
   "carousel": {
-    "label": "मख 'जाथावफोर",
-    "slide": "Slide {current} of {total}",
+    "label": "हाइलाइटफोर",
+    "slide": "स्लाइड {current} / {total}",
     "previous": "सिगांनि स्लाइड",
     "next": "उननि स्लाइड",
     "goTo": "स्लाइडआव थां {number}",
-    "pause": "स्लाइडशोखौ थाद '",
+    "pause": "स्लाइडशोखौ थाद",
     "play": "स्लाइडशोखौ दाम"
   },
   "announcements": {
     "label": "फोसावनायफोर",
-    "pause": "फोसावनायफोरखौ थाद '",
+    "pause": "फोसावनायफोरखौ थाद",
     "play": "फोसावनायफोरखौ दाम"
   },
   "slider": {
     "previous": "सिगांनि",
     "next": "बिनि उनाव",
-    "goTo": "Show item {number} of {total}",
+    "goTo": "आइटेम {number} / {total}",
     "previousCapability": "सिगांनि गोहो",
     "nextCapability": "उननि गोहो",
     "previousTestimonial": "सिगांनि फोरमान बिलाइ",
