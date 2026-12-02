@@ -38,6 +38,12 @@ export type Locale = (typeof languages)[number]['code'];
 
 export const defaultLocale: Locale = 'en';
 
+/** Languages written right-to-left (Urdu, Kashmiri and Sindhi in Perso-Arabic script). */
+const RTL_LOCALES: readonly Locale[] = ['ur', 'ks', 'sd'];
+
+export const getDirection = (code: Locale): 'ltr' | 'rtl' =>
+  RTL_LOCALES.includes(code) ? 'rtl' : 'ltr';
+
 /** localStorage key that holds the visitor's chosen language. */
 export const LANGUAGE_STORAGE_KEY = 'bv-lang';
 

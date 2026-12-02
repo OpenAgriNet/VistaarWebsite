@@ -12,7 +12,7 @@ import {
 } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import enCommon from '@locales/en/common.json';
-import { defaultLocale, languages, type Locale } from './config';
+import { defaultLocale, getDirection, languages, type Locale } from './config';
 import { languageStore } from './languageStore';
 import { fetchLocaleFile, mergeTranslation, type LocaleFile } from './localeFiles';
 
@@ -133,6 +133,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = shownLang;
+    document.documentElement.dir = getDirection(shownLang);
   }, [shownLang]);
 
   const setLanguage = useCallback((next: Locale) => languageStore.set(next), []);
