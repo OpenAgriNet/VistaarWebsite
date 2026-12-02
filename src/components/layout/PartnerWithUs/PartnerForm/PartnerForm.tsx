@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
+import { PARTNER_SUBMIT_ENABLED } from '@/constants/dialogs';
 import { Icon } from '@/components/ui/Icon';
 import * as S from './PartnerForm.styles';
 import { DbimChevronDown, DbimClose } from '@/components/ui/Icon/dbim';
@@ -40,7 +41,8 @@ interface PartnerFormProps {
  * "Partner With Us" inquiry form (Figma "Inquiry form"). Validates on submit: full name,
  * organisation and email are required, email must look valid; errors are shown under the
  * fields and focus moves to the first one.
- * TODO(api): post the inquiry to the backend; today `onSubmitted` just shows the success message.
+ * TODO(api): post the inquiry to the backend. Until then the "Send Inquiry" button is disabled
+ * (PARTNER_SUBMIT_ENABLED), so nothing is sent and no false success message is shown.
  * TODO(content): "Partnership interest" options are not in the Figma.
  */
 export function PartnerForm({ open, onClose, onSubmitted }: PartnerFormProps) {
@@ -71,6 +73,7 @@ export function PartnerForm({ open, onClose, onSubmitted }: PartnerFormProps) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!PARTNER_SUBMIT_ENABLED) return;
     const found = validate(values);
     setErrors(found);
     const first = REQUIRED.find((name) => found[name]);
@@ -188,7 +191,9 @@ export function PartnerForm({ open, onClose, onSubmitted }: PartnerFormProps) {
               placeholder={t('fields.description.placeholder')}
             />
           </S.Field>
-          <S.Submit type="submit">{t('submit')}</S.Submit>
+          <S.Submit type="submit" disabled={!PARTNER_SUBMIT_ENABLED}>
+            {t('submit')}
+          </S.Submit>
         </S.Form>
       </S.Body>
     </S.Root>

@@ -7,3 +7,10 @@ export const DIALOG_HASH = {
   /** Bharati chat. Triggers: the hero carousel "Explore Bharati" buttons and the floating launcher. */
   chat: 'chat-with-bharati',
 } as const;
+
+/**
+ * The Partner With Us inquiry form is not connected to a backend yet, so its "Send Inquiry"
+ * button is disabled. Set to `true` once the form posts to a real service
+ * (TODO(api) in PartnerForm / PartnerWithUs).
+ */
+export const PARTNER_SUBMIT_ENABLED = false;

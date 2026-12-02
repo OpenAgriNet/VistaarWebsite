@@ -180,5 +180,9 @@ export const Submit = styled('button')(({ theme }) => {
       outline: `${borderWidth.thick}px solid ${palette.brand.primary}`,
       outlineOffset: theme.spacing(0.5),
     },
+    '&:disabled': {
+      cursor: 'not-allowed',
+      opacity: 0.5,
+    },
   };
 });
