@@ -18,7 +18,6 @@ const TITLE_ID = 'latest-updates-title';
  * ‹ › to page through when there are more cards than fit. Cards out of view are `inert`.
  * Social posts are linked, not copied: without an image the card shows the platform icon
  * on a tinted panel, and "View Post" opens the post in a new tab.
- * TODO(content): links for the Events / Posts / Videos cards.
  */
 export function LatestUpdates({ content }: { content: UpdatesContent }) {
   const t = useTranslations('slider');
