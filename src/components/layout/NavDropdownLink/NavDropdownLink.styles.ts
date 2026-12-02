@@ -6,8 +6,8 @@ import { fontWeight, size } from '@/theme/tokens';
 /**
  * Figma "_Action menu item": min 40px tall, 8/16 padding, 10px gap,
  * 16px external-link icon + Body S (14/22) label in #171717, transparent until hovered.
- * Optional byline under the label (client request): smaller (Body XS) and greyer
- * (#404040, still 10:1 contrast on white) than the label.
+ * Optional byline under the label (client request): smaller (Label S, 11/14) and
+ * lighter grey (text.muted) than the label.
  */
 export const Root = styled('a')(({ theme }) => {
   const palette = (theme.vars ?? theme).palette;
@@ -51,6 +51,6 @@ export const Label = styled('span')(({ theme }) => ({
 }));
 
 export const Description = styled('span')(({ theme }) => ({
-  ...theme.typography.bodyXS,
-  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.typography.labelS,
+  color: (theme.vars ?? theme).palette.text.muted,
 }));

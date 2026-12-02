@@ -66,15 +66,15 @@
         "children": [
           {
             "id": "ingest-documents",
-            "label": "Ingest Document",
-            "description": "Bring your knowledge resources to the platform",
+            "label": "Contribute Resources",
+            "description": "Share your knowledge resources with BharatVistaar as a State Knowledge Provider.",
             "href": "https://knowledge-vistaar.da.gov.in/docs-pipeline/login",
             "external": true
           },
           {
             "id": "sign-in",
             "label": "Connect with BharatVistaar",
-            "description": "Discover a personalized experience of accessing agricultural knowledge",
+            "description": "Explore opportunities to integrate and collaborate with BharatVistaar.",
             "href": "https://docs.vistaar.da.gov.in/bharat-vistaar-integration/type-a",
             "external": true
           }
