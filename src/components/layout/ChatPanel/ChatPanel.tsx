@@ -32,7 +32,8 @@ const LOGO_SRC = '/logos/bharat-vistaar-color.svg';
  * Bharati chat panel — initial state from the Figma (welcome + suggested questions).
  * MUI Drawer gives the dialog semantics, focus trap, Escape to close and focus return.
  * The external-link button opens the full-page chat (chat-vistaar.da.gov.in) in a new tab.
- * TODO(api): send questions to the Bharati service and show the conversation;
+ * Submitting a question hands off to that full chat page in a new tab (the panel itself is
+ * not connected to the Bharati service yet). TODO(api): show the conversation here;
  * the bell, language and settings buttons are UI only for now.
  */
 export function ChatPanel({ open, onClose }: ChatPanelProps) {
@@ -50,7 +51,8 @@ export function ChatPanel({ open, onClose }: ChatPanelProps) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // TODO(api): send `question` to Bharati.
+    // Not connected to the Bharati service yet: hand the visitor off to the full chat page.
+    window.open(EXTERNAL_LINKS.bharatiChat, '_blank', 'noopener,noreferrer');
   };
 
   return (
