@@ -13,6 +13,9 @@ import { isExternalUrl, newTabProps } from '@/utils/links';
 
 const TITLE_ID = 'latest-updates-title';
 
+/** Cards that fit on desktop; ‹ › only appear when there are more than this. */
+const CARDS_PER_VIEW = 3;
+
 /**
  * Events, posts and videos: three cards on desktop, swipeable on smaller screens, with
  * ‹ › to page through when there are more cards than fit. Cards out of view are `inert`.
@@ -36,14 +39,16 @@ export function LatestUpdates({ content }: { content: UpdatesContent }) {
             subtitle={content.subtitle}
             titleId={TITLE_ID}
           />
-          <SliderArrows
-            previousLabel={t('previousUpdate')}
-            nextLabel={t('nextUpdate')}
-            onPrevious={previous}
-            onNext={next}
-            previousDisabled={!canPrevious}
-            nextDisabled={!canNext}
-          />
+          {content.items.length > CARDS_PER_VIEW && (
+            <SliderArrows
+              previousLabel={t('previousUpdate')}
+              nextLabel={t('nextUpdate')}
+              onPrevious={previous}
+              onNext={next}
+              previousDisabled={!canPrevious}
+              nextDisabled={!canNext}
+            />
+          )}
         </S.HeaderRow>
 
         <S.Viewport ref={viewportRef}>
