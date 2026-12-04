@@ -14,8 +14,12 @@ import { DbimSpeakerGroup } from '@/components/ui/Icon/dbim';
 
 const TITLE_ID = 'testimonials-title';
 
+/** ‹ › only appear when there is more than one testimonial to move between. */
+const ARROWS_MIN_ITEMS = 2;
+
 /**
  * Farmer testimonials, one at a time, changed with ‹ › (swipe on touch). No auto-play.
+ * The arrows are hidden when there is only one testimonial.
  */
 export function Testimonials({ content }: { content: TestimonialsContent }) {
   const t = useTranslations('slider');
@@ -31,14 +35,16 @@ export function Testimonials({ content }: { content: TestimonialsContent }) {
             subtitle={content.subtitle}
             titleId={TITLE_ID}
           />
-          <SliderArrows
-            previousLabel={t('previousTestimonial')}
-            nextLabel={t('nextTestimonial')}
-            onPrevious={previous}
-            onNext={next}
-            previousDisabled={!canPrevious}
-            nextDisabled={!canNext}
-          />
+          {content.items.length >= ARROWS_MIN_ITEMS && (
+            <SliderArrows
+              previousLabel={t('previousTestimonial')}
+              nextLabel={t('nextTestimonial')}
+              onPrevious={previous}
+              onNext={next}
+              previousDisabled={!canPrevious}
+              nextDisabled={!canNext}
+            />
+          )}
         </S.HeaderRow>
 
         <S.Viewport ref={viewportRef}>
